@@ -310,7 +310,7 @@ export const MODEL_CATALOG: Record<string, ModelCapabilities> = {
   'z-ai/glm-5.2': {
     // Re-read live 2026-08-25: 0.966/3.036 had drifted to 1.19/3.74 (0.81x).
     inputPricePerMillion: 0.007,
-    outputPricePerMillion: 6.8,
+    outputPricePerMillion: 5.8,
     contextLength: 1048576,
     maxOutputTokens: 262144,
     supportsTemperature: true,
