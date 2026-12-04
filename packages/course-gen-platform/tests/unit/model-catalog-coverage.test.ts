@@ -95,7 +95,7 @@ describe('model catalogue coverage', () => {
       // hours on 2026-08-25. Dates are deliberately absent from the line below,
       // because the nightly sync rewrites the number and cannot rewrite a date
       // beside it (mc2-rhyac).
-      'deepseek/deepseek-v4-flash-0731': [0.13, 0.23],
+      'deepseek/deepseek-v4-flash-0731': [0.0458, 0.27],
       'openai/gpt-5.6-luna': [0.2, 1.2],
       'z-ai/glm-5.2': [0.007, 5.8],
       // Read 2026-08-26, the day it was published. Two endpoints only: z-ai at
