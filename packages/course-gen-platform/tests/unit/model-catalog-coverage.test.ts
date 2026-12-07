@@ -100,7 +100,7 @@ describe('model catalogue coverage', () => {
       'z-ai/glm-5.2': [0.007, 5.8],
       // Read 2026-08-26, the day it was published. Two endpoints only: z-ai at
       // exactly this rate and novita at twice it (mc2-r8shw).
-      'z-ai/glm-5.3-flash': [0.15, 0.5],
+      'z-ai/glm-5.3-flash': [0.0356, 0.0815],
       'minimax/minimax-m3': [0.3, 1.2],
       'google/gemini-3.7-flash': [0.75, 3.75],
       'openai/gpt-5-image-mini': [2.5, 2],
