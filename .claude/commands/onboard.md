@@ -1,7 +1,17 @@
 ---
-description: Connect any project to Gastown multi-agent orchestration
-argument-hint: [rig-name]
+description: Start a fresh MC-2 project session
 ---
+
+Read `AGENTS.md`, `.codex/orchestrator.toml` and `.codex/handoff.md`. For a Windows transfer copy, follow `START-WINDOWS.md`. Use `boards_list` and `tasks_list` on Development to confirm Honey access and identify MC-2 work through `AGENTS.md`. Report a missing MCP connection to the owner. MC-2 setup uses the existing Honey board and requires no local issue database or synchronizer.
+
+## Existing Gastown rig
+
+When the request concerns an already registered rig, inspect it with `gt rig list`, `gt status --fast` and the read-only `gt doctor` checks. Review the installed templates for obsolete Beads instructions and report any discrepancy with `AGENTS.md`. For an unregistered rig, finish normal MC-2 startup through Honey. Gastown rig provisioning initializes a second task database and is retired for MC-2.
+
+<details>
+<summary>Archived Gastown provisioning procedure</summary>
+
+This procedure provisions a second task database and is retired for MC-2. The reference below explains older Gastown installations.
 
 Connect the current project to Gastown for multi-agent AI orchestration. Run this from the project directory.
 
@@ -184,3 +194,5 @@ Present a summary:
 2. Try: /work "Hello from new rig"
 3. Check: /status
 ```
+
+</details>

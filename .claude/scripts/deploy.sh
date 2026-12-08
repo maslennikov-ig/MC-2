@@ -156,12 +156,6 @@ main() {
         log_warning "Skipping quality checks (--force)"
     fi
 
-    # Sync Beads before deploy (if bd is available)
-    if command -v bd &> /dev/null; then
-        log_info "Syncing Beads..."
-        bd sync 2>/dev/null || true
-    fi
-
     # Merge in a THROWAWAY DETACHED WORKTREE, never by checking master out here.
     #
     # `git checkout master` fails outright when any other worktree holds that

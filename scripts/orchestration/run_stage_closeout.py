@@ -1360,7 +1360,7 @@ def check_debt_markers(repo_root: pathlib.Path, contract: dict[str, object]) -> 
     if len(hits) > 20:
         print(f"- ... {len(hits) - 20} more", file=sys.stderr)
     print(
-        "Fix the marker or create/update a Beads task and list the defer under ## Explicit defers.",
+        "Fix the marker or create or update a Honey task and list the defer under ## Explicit defers.",
         file=sys.stderr,
     )
     raise SystemExit(1)

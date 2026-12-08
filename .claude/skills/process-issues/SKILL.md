@@ -1,10 +1,10 @@
 ---
 name: process-issues
-description: Process GitHub Issues - fetch open issues, read comments, analyze suggestions, find similar, create Beads tasks, propose fix plan
+description: Process MC-2 issues in Honey, review supplied reports and comments, find similar cases, and propose a fix plan
 version: 1.1.0
 ---
 
-# Process GitHub Issues
+# Process MC-2 Issues
 
 Automated workflow for processing GitHub Issues from repository.
 
@@ -12,15 +12,9 @@ Automated workflow for processing GitHub Issues from repository.
 
 > **YOU MUST FOLLOW THESE RULES. NO EXCEPTIONS.**
 
-### 1. BEADS IS MANDATORY
+### 1. Use the MC-2 Honey Task
 
-**EVERY issue MUST have a Beads task before fixing.** No direct fixes without tracking.
-
-```bash
-# ALWAYS run this FIRST for each issue:
-bd create --type=<bug|task|feature> --priority=<1-3> --title="<issue_title>" --external-ref="gh-<number>"
-bd update <task_id> --status=in_progress
-```
+Read the selected task via `task_get` or follow the queue workflow in `AGENTS.md`. Propose untracked issues in triage. Use the existing Honey ID for authorized fixes. A supplied GitHub issue is historical evidence.
 
 ### 2. READ ISSUE COMMENTS (MANDATORY)
 
@@ -65,24 +59,9 @@ gh api repos/{owner}/{repo}/issues/<number>/comments --jq '.[].body'
 
 **Before fixing ANY issue, search BOTH sources:**
 
-#### 2a. Search in Beads (closed tasks)
+#### 2a. Search in Honey
 
-```bash
-# Search by keywords from issue title/body
-bd search "<keyword>" --type=bug --status=closed
-bd search "<keyword>" --type=task --status=closed
-
-# Example searches:
-bd search "silent failure"
-bd search "Stage 6"
-bd search "regeneration"
-```
-
-**What to look for in Beads:**
-
-- Similar issue patterns in task titles
-- Root cause analysis in task descriptions
-- Fix approach and files changed
+Use `tasks_list` on Development with issue keywords and `status: "closed"` to find resolved cases. Use `task_get` to inspect root cause, approach and affected files.
 
 #### 2b. Search in GitHub (closed issues)
 
@@ -96,10 +75,10 @@ gh issue view <number>
 
 #### 2c. If found similar resolved issue
 
-1. **From Beads**: Read task description for root cause and fix approach
+1. **From Honey**: Read task description for root cause and fix approach
 2. **From GitHub**: Read the closing comment — contains solution
 3. Apply same solution pattern if applicable
-4. **Reference in your fix**: `Similar to mc2-xxx / gh-NN. Same fix applied.`
+4. **Reference in your fix**: `Similar to honey-xxx / gh-NN. Same fix applied.`
 
 ### Docs L1/L2 is mandatory
 
@@ -180,15 +159,9 @@ Optional arguments:
 
 ## Workflow
 
-### Step 1: Fetch Open Issues
+### Step 1: Fetch MC-2 Tasks
 
-```bash
-# Get all open issues sorted by priority
-gh issue list --state open --json number,title,labels,body,createdAt --limit 50
-
-# Or filter by label
-gh issue list --state open --label bug --json number,title,labels,body
-```
+Use the Honey queue workflow in `AGENTS.md`. Read the selected task and comments. If the task references a GitHub issue, read that supplied report for context.
 
 ### Step 2: Analyze Each Issue
 
@@ -228,8 +201,7 @@ For each open issue:
 4. **Search for similar resolved issues** (MANDATORY):
 
    ```bash
-   # In Beads
-   bd search "<keyword from issue>"
+   # In Honey: tasks_list on Development with keywords from the report.
 
    # In GitHub
    gh issue list --state closed --search "<keyword>"
@@ -259,7 +231,7 @@ For each issue, generate:
 
 ### Similar Issues Found
 
-- Beads: mc2-xxx (similar problem with X, fixed by Y)
+- Honey: honey-xxx (similar problem with X, fixed by Y)
 - GitHub: #NN (same root cause, fix in commit abc123)
 
 ### Root Cause Analysis
@@ -287,18 +259,9 @@ For each issue, generate:
 - [ ] Supabase: <topic>
 ```
 
-### Step 4: Create Beads Tasks
+### Step 4: Propose Follow-up Tasks
 
-**For each issue:**
-
-```bash
-# Create task with external reference
-bd create "<issue_title>" -t <bug|task|feature> -p <1-3> \
-  --external-ref="gh-<number>" \
-  -d "<root_cause_and_solution>"
-
-# Save the task ID for tracking
-```
+Check for duplicates in Honey. For new work, use `task_create` on Development with a `[MC-2]` title, priority, root cause, and source reference. The proposal enters `triage`.
 
 **Task description template:**
 
@@ -307,7 +270,7 @@ GitHub Issue: #<number>
 Root Cause: <why this happens>
 Solution: <what needs to be done>
 Files: <list of files>
-Similar to: mc2-xxx / gh-NN (if found)
+Similar to: honey-xxx / gh-NN (if found)
 ```
 
 ### Step 5: Propose Execution Plan
@@ -321,13 +284,13 @@ Present to user:
 
 | #   | Issue | Type | Priority | Similar Found | Subagent           |
 | --- | ----- | ---- | -------- | ------------- | ------------------ |
-| 1   | #NN   | bug  | P1       | mc2-xxx       | database-architect |
+| 1   | #NN   | bug  | P1       | honey-xxx       | database-architect |
 | 2   | #MM   | UX   | P2       | —             | nextjs-ui-designer |
 
-### Beads Tasks Created
+### Honey Tasks Created
 
-- mc2-aaa: Issue #NN (P1)
-- mc2-bbb: Issue #MM (P2)
+- honey-aaa: Issue #NN (P1)
+- honey-bbb: Issue #MM (P2)
 
 ### Execution Order (by priority)
 
@@ -351,11 +314,7 @@ Present to user:
 
 **For each issue in priority order:**
 
-1. **Claim Beads task**:
-
-   ```bash
-   bd update <task_id> --status=in_progress
-   ```
+1. **Claim the authorized Honey task** with `task_update` and `in_progress`.
 
 2. **Use Docs L1/L2** (if needed):
 
@@ -375,21 +334,7 @@ Present to user:
    pnpm build
    ```
 
-5. **Close GitHub Issue**:
-
-   ```bash
-   gh issue close <number> --comment "Fixed in commit <sha>
-
-   **Solution:**
-   <description of fix>
-
-   Beads task: <task_id>"
-   ```
-
-6. **Close Beads Task**:
-   ```bash
-   bd close <task_id> --reason="Fixed: <description>"
-   ```
+5. **Submit the Honey task for review** with `task_update` and `in_review`. Comment with the fix, verification evidence and available PR link.
 
 ### Step 7: Summary Report
 
@@ -398,11 +343,11 @@ Present to user:
 
 ### Results
 
-| Issue | Status   | Beads Task | Commit |
+| Issue | Status   | Honey Task | Commit |
 | ----- | -------- | ---------- | ------ |
-| #NN   | Fixed    | mc2-aaa    | abc123 |
-| #MM   | Fixed    | mc2-bbb    | def456 |
-| #XX   | Deferred | mc2-ccc    | —      |
+| #NN   | Fixed    | honey-aaa    | abc123 |
+| #MM   | Fixed    | honey-bbb    | def456 |
+| #XX   | Deferred | honey-ccc    | —      |
 
 ### Deferred Issues (need user input)
 
@@ -443,59 +388,28 @@ Before marking ANY issue as fixed:
 
 - [ ] Issue comments read and analyzed
 - [ ] Useful suggestions considered (adopted/rejected with reason)
-- [ ] Similar issues searched (Beads + GitHub)
-- [ ] Beads task exists for this issue
+- [ ] Similar issues searched (Honey + GitHub)
+- [ ] Honey task exists for this issue
 - [ ] Docs L1/L2 checked for relevant docs
 - [ ] Root cause identified (not just symptom)
 - [ ] Modified files reviewed with Read tool
 - [ ] `pnpm type-check` passes
 - [ ] `pnpm build` passes (or known pre-existing failures)
 - [ ] GitHub issue closed with comment
-- [ ] Beads task closed with reason
+- [ ] Verified Honey task submitted for review with evidence
 
 ---
 
-## Quick Commands Reference
+## Quick Reference
 
-```bash
-# Fetch issues
-gh issue list --state open --json number,title,labels,body
-
-# View specific issue
-gh issue view 123
-
-# View issue with comments (IMPORTANT!)
-gh issue view 123 --comments
-
-# Get comments via API (structured)
-gh api repos/{owner}/{repo}/issues/123/comments
-
-# Get comments as JSON for parsing
-gh api repos/{owner}/{repo}/issues/123/comments --jq '.[] | {author: .user.login, body: .body}'
-
-# Search closed issues
-gh issue list --state closed --search "keyword"
-
-# Close issue with comment
-gh issue close 123 --comment "Fixed in commit abc123"
-
-# Add comment to issue
-gh issue comment 123 --body "Analysis: ..."
-
-# Create Beads task
-bd create "Issue title" -t bug -p 1 --external-ref="gh-123"
-
-# Search Beads
-bd search "keyword"
-
-# Close Beads task
-bd close mc2-xxx --reason="Fixed"
-```
-
----
+- `tasks_list` to find MC-2 tasks as described in `AGENTS.md`.
+- `task_get` for the selected task, comments and dependencies.
+- `task_create` for a triage proposal.
+- `task_update` and `task_comment` to submit verified work for review.
+- `gh issue view <number> --comments` for a historical issue cited as evidence.
 
 ## Reference Docs
 
 - CLAUDE.md: Main orchestration rules
-- Beads Guide: `.claude/docs/beads-quickstart.md`
+- Task tracker: `AGENTS.md`
 - Process Logs: `.claude/skills/process-logs/SKILL.md` (similar workflow)

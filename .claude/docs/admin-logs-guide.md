@@ -41,7 +41,7 @@ ON CONFLICT (log_type, log_id) DO UPDATE SET status = 'resolved', notes = EXCLUD
 
 1. Query new errors via SQL
 2. Analyze root cause
-3. Create beads task: `bd create -t bug --title "Fix: ..."`
+3. Link the finding to a Honey task following `AGENTS.md`. Propose new work in triage.
 4. Fix (delegate or direct)
 5. Mark resolved in log_issue_status
 

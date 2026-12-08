@@ -141,8 +141,8 @@ def _validate_snapshot(document: dict[str, Any], label: str) -> tuple[list[dict[
         return [], [f"{label}: scope_snapshot must be an object"]
     errors.extend(_token(snapshot.get("source_kind"), f"{label}: scope_snapshot.source_kind"))
     errors.extend(_token(snapshot.get("source_id"), f"{label}: scope_snapshot.source_id"))
-    if snapshot.get("source_kind") != "beads":
-        errors.append(f"{label}: scope_snapshot.source_kind must be 'beads'")
+    if snapshot.get("source_kind") not in {"honey", "beads"}:
+        errors.append(f"{label}: scope_snapshot.source_kind must be 'honey' or legacy 'beads'")
     if snapshot.get("source_id") != document.get("goal_id"):
         errors.append(f"{label}: scope_snapshot.source_id must equal goal_id")
     raw_criteria = snapshot.get("criteria")

@@ -1,8 +1,7 @@
 # Beads Configuration File for mc2 Project
 # ==========================================
 #
-# This is the main memory system for AI agent workflows.
-# All task tracking, dependencies, and workflow state lives here.
+# Historical MC-2 configuration. See AGENTS.md for active Honey task tracking.
 #
 # Documentation: https://github.com/steveyegge/beads
 # Local guide: .claude/docs/beads-quickstart.md
@@ -15,7 +14,7 @@
 issue-prefix: 'mc2'
 
 # Auto-start daemon when running bd commands
-auto-start-daemon: true
+auto-start-daemon: false
 
 # Debounce interval for auto-flush (how often to sync to JSONL)
 flush-debounce: '5s'
@@ -23,24 +22,16 @@ flush-debounce: '5s'
 # =============================================================================
 # DAEMON SETTINGS (Auto-Sync)
 # =============================================================================
-# These settings enable fully automatic synchronization:
-# - Changes are committed automatically
-# - Commits are pushed to remote automatically
-# - Remote changes are pulled automatically
+# Automatic task synchronization is disabled for this archive.
 
-daemon.auto-commit: true
-daemon.auto-push: true
-daemon.auto-pull: true
+daemon.auto-commit: false
+daemon.auto-push: false
+daemon.auto-pull: false
 
 # =============================================================================
 # GIT INTEGRATION
 # =============================================================================
-# Git hooks are installed automatically (pre-commit, pre-push, post-merge)
-# They trigger bd sync on git operations for zero-lag synchronization
-
-# Sync branch (optional) - use separate branch for beads commits
-# Recommended for team projects to isolate beads sync from main branch
-sync-branch: 'beads-sync'
+# Historic hooks do not run tracker operations. The sync branch is retired.
 
 # =============================================================================
 # DIRECTORY LABELS (Auto-categorization)
@@ -130,7 +121,7 @@ molecule-bonds:
         depends_on: ['review']
     auto_advance: false
 # =============================================================================
-# AGENT WORKFLOW NOTES
+# HISTORICAL AGENT WORKFLOW NOTES (commands below are archival)
 # =============================================================================
 #
 # SessionStart hook: bd prime → injects workflow context

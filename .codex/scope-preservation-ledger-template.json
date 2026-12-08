@@ -1,6 +1,6 @@
 {
   "schema_version": "scope-preservation-ledger/v1",
-  "goal_id": "<beads-goal-id>",
+  "goal_id": "<honey-task-id>",
   "source_snapshot_digest": "<stage-manifest-scope-snapshot-digest>",
   "criteria": [
     {

@@ -1,18 +1,18 @@
 ---
 name: code-review
-description: Analyzes code changes for bugs, security vulnerabilities, performance problems, and architectural improvements. Generates structured markdown reports with evidence-based findings tied to specific file:line references, and creates Beads tasks for tracking. Adapts review depth based on scope — from quick pre-commit checks to thorough branch reviews. Use proactively when reviewing code before commits, after implementing features, before PRs, when checking code quality, or when the user mentions "review", "check changes", "code review", "PR review", "review branch", or any code quality assessment.
+description: Analyzes code changes for bugs, security vulnerabilities, performance problems, and architectural improvements. Generates structured markdown reports with evidence-based findings tied to specific file:line references, and creates Honey proposals for tracking. Adapts review depth based on scope — from quick pre-commit checks to thorough branch reviews. Use proactively when reviewing code before commits, after implementing features, before PRs, when checking code quality, or when the user mentions "review", "check changes", "code review", "PR review", "review branch", or any code quality assessment.
 ---
 
 # Code Review
 
-Review code directly in the main context. Read the code, analyze git history, write the report, create Beads tasks.
+Review code directly in the main context. Read the code, analyze git history, write the report, create Honey proposals.
 
 The goal is **risk reduction, not perfect code**. "Heartbleed was 2 lines" — size doesn't determine risk. Focus on findings that matter: real bugs, security gaps, and meaningful improvements. If the code is clean, say so.
 
 ## Workflow
 
 ```
-Scope → Git History → Read & Analyze → Quality Gates → Report → Beads Tasks → Summary
+Scope → Git History → Read & Analyze → Quality Gates → Report → Honey Proposals → Summary
 ```
 
 ## Step 1: Determine Scope
@@ -165,18 +165,9 @@ Use this structure, but adapt — a 2-file i18n review doesn't need the same sec
 
 Every finding must have: file:line, evidence of the problem, and a concrete fix. No generic advice.
 
-## Step 6: Create Beads Tasks
+## Step 6: Propose Follow-up Tasks
 
-```bash
-# Issues
-bd create "BUG: {title}" -t bug -p {0-3} -d "{file}:{line} — {description}. Fix: {fix}"
-
-# Improvements
-bd create "IMPROVE: {title}" -t chore -p {2-4} -d "{file}:{line} — {description}"
-
-# Label all
-bd update {id} --add-label code-review
-```
+Follow `AGENTS.md` and search Honey for existing MC-2 work before filing. Use `task_create` on Development with a `[MC-2]` title, priority, and evidence covering the affected file and proposed fix. New proposals enter `triage`.
 
 ## Step 7: Present Summary
 
@@ -193,7 +184,7 @@ bd update {id} --add-label code-review
 | Medium | {n} | {n} |
 | Low | {n} | {n} |
 
-**Beads tasks created**: {total} ({list IDs})
+**Honey proposals created**: {total} ({list IDs})
 
 **Next**: {actionable guidance based on verdict}
 ```

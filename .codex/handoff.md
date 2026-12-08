@@ -2,9 +2,8 @@
 
 Updated: 2026-10-07. Effective kernel: `shared-orchestration/v1`.
 
-Current state only. History lives in commits, `bd` close reasons, stage summaries and
-`docs/career-playbook/2026-09-02-handoff-history-archive.md`. Durable traps live in
-`.codex/repository-failure-modes.md`; this file says what still binds work.
+Find MC-2 tasks on Honey's Development board using the component label or project affiliation. Follow `AGENTS.md` to use the MCP.
+History lives in commits, legacy task exports, stage summaries and `docs/career-playbook/2026-09-02-handoff-history-archive.md`. Durable traps live in `.codex/repository-failure-modes.md`.
 
 ## Nightly price sync (mc2-uoyed, mc2-v9c3k)
 
@@ -24,7 +23,7 @@ The full unit-suite gate remains for changed prices. Publish to develop and
 master: scheduled workflow definitions come from master, source from develop.
 Acceptance: 33 focused tests passed; type-check/build passed, shared-types
 rebuilt after 10 live rate updates. docs-reviewed: updated. Deployment
-identifiers and graph refresh result are recorded in `bd show mc2-x9che`.
+identifiers and the graph refresh result are recorded under legacy task `mc2-x9che`.
 The master price-sync run `35081600425` passed on 2026-09-16. The first
 release candidate was stopped before deployment by dependency security audit;
 `mc2-xyklh` patches Next.js 15.5.24, Sharp 0.35.4 and js-yaml 4.3.2.
@@ -285,7 +284,7 @@ containers report revision `726ddf1c2`, the Helixa route answers through nginx (
 `master` workflow went green end to end — Chromium installed, suite proved, rates committed,
 Telegram sent. The first scheduled run after 2026-09-06 03:20 UTC is the routine check.
 
-Then pick any ready Beads goal.
+Then select an unblocked, authorized task on the Development board in Honey.
 
 No reindex, audience-checkbox change, secret/access mutation or force-push has occurred since the
 accepted stage. Eight schema migrations and one production deploy occurred under the owner's
@@ -293,7 +292,7 @@ accepted stage. Eight schema migrations and one production deploy occurred under
 
 ## Starter prompt for next orchestrator
 
-Use $orchestrator-stage after selecting the next ready Beads goal. Read `AGENTS.md`,
+Use $orchestrator-stage after selecting the next authorized Honey task. Read `AGENTS.md`,
 `.codex/orchestrator.toml`, this handoff, `.codex/repository-failure-modes.md` and the selected
 issue before creating a new stage; do not reopen the accepted Role Guide boundary or the Helixa
 go-live without a new owner request.

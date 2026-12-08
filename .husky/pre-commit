@@ -3,4 +3,3 @@
 # every child a heap that survives the biggest file in the tree; an explicit NODE_OPTIONS still wins.
 node scripts/precommit/format-tracked-goal-snapshots.mjs
 NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=8192}" pnpm lint-staged --no-stash
-bd hooks run pre-commit 2>/dev/null || true

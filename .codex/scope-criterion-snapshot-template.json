@@ -1,8 +1,8 @@
 {
   "schema_version": "scope-criterion-snapshot/v1",
-  "goal_id": "<beads-goal-id>",
-  "source_kind": "beads",
-  "source_id": "<beads-goal-id>",
+  "goal_id": "<honey-task-id>",
+  "source_kind": "honey",
+  "source_id": "<honey-task-id>",
   "source_digest": "<sha256-of-sorted-criterion-id-and-text-digest-pairs>",
   "criteria": [
     {

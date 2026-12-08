@@ -1,5 +1,7 @@
 # Beads + Spec-kit Integration — Full Reference
 
+> Historical reference. For current task work follow [AGENTS.md](../../AGENTS.md#task-tracker). The commands below document a retired workflow.
+
 > **Purpose**: Complete reference for Claude to quickly understand the mc2 task management system.
 > **Last Updated**: 2026-01-08
 > **Version**: Beads v0.46.0, Spec-kit v0.0.22

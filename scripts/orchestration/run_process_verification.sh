@@ -225,8 +225,8 @@ if stage_limits.get("cost_anomaly_action") != "replan_not_stop":
     raise SystemExit("stage_limits.cost_anomaly_action must be 'replan_not_stop'")
 if stage_limits.get("hard_stop_on_time_or_token_budget") is not False:
     raise SystemExit("stage_limits.hard_stop_on_time_or_token_budget must be false")
-if stage_limits.get("continuation_lineage") != "selected_beads_goal":
-    raise SystemExit("stage_limits.continuation_lineage must be 'selected_beads_goal'")
+if stage_limits.get("continuation_lineage") != "selected_honey_task":
+    raise SystemExit("stage_limits.continuation_lineage must be 'selected_honey_task'")
 max_correction_loops = stage_limits.get("max_correction_loops")
 if isinstance(max_correction_loops, bool) or not isinstance(max_correction_loops, int) or max_correction_loops < 0:
     raise SystemExit("stage_limits.max_correction_loops must be a non-negative non-bool integer")
