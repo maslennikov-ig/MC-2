@@ -1,29 +1,5 @@
 {
   "general": {
     "retryFetchErrors": true
-  },
-  "hooks": {
-    "PreCompress": [
-      {
-        "hooks": [
-          {
-            "command": "bd prime",
-            "type": "command"
-          }
-        ],
-        "matcher": ""
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "command": "bd prime",
-            "type": "command"
-          }
-        ],
-        "matcher": ""
-      }
-    ]
   }
 }

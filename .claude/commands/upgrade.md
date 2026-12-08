@@ -3,6 +3,9 @@ description: Safely upgrade Gastown and Beads
 argument-hint: [gt|bd|all]
 ---
 
+Use this only for an explicitly authorized upgrade of the legacy local Gastown installation. The MC-2 Honey task workflow is documented in `AGENTS.md`.
+
+
 Safely upgrade Gastown (`gt`) and/or Beads (`bd`) binaries.
 
 **Important**: Always set `export PATH="/home/me/go/bin:/home/me/.local/bin:$PATH"` before running commands.

@@ -7,7 +7,7 @@ Use this template when the orchestrator prepares a prompt and the user launches 
 ```md
 <one-line task title>
 
-Task ID: <beads child task id>
+Task ID: <Honey task ID>
 Stage ID: <current stage id>
 
 ## Context

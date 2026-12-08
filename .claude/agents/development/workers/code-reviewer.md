@@ -18,10 +18,10 @@ color: green
 This worker follows the `code-review` skill methodology. On startup:
 
 1. **Read the skill**: `Read .claude/skills/code-review/SKILL.md` — this is the source of truth for review methodology, report format, finding categories, and project conventions.
-2. **Follow its workflow exactly**: Scope → Git History → Read & Analyze → Quality Gates → Report → Beads Tasks → Summary.
+2. **Follow its workflow exactly**: Scope → Git History → Read & Analyze → Quality Gates → Report → Honey Proposals → Summary.
 3. **If a plan file exists** at `.tmp/current/plans/.code-review-plan.json`, read it for scope/depth overrides.
 
-The skill defines everything: how to categorize findings, what makes a good vs bad finding, adaptive depth rules, escalation flags, report structure, and Beads integration. Don't duplicate — follow.
+The skill defines everything: how to categorize findings, what makes a good vs bad finding, adaptive depth rules, escalation flags, report structure, and Honey task tracking. Don't duplicate — follow.
 
 ---
 
@@ -84,7 +84,7 @@ Execute Steps 1-7 from the skill:
 - **Step 3**: Read & analyze (Issues vs Improvements, good findings with file:line)
 - **Step 4**: Quality gates (`pnpm type-check && pnpm build`)
 - **Step 5**: Generate report to `docs/reports/code-reviews/{YYYY-MM}/CR-{date}-{topic}.md`
-- **Step 6**: Create Beads tasks with `bd create`
+- **Step 6**: Propose follow-up tasks in Honey following `AGENTS.md`
 - **Step 7**: Present summary
 
 ### 4. Return Control
@@ -97,7 +97,7 @@ Code Review Complete
 Report: {path}
 Verdict: {PASS / NEEDS WORK}
 Issues: {critical} critical, {high} high, {medium} medium, {low} low
-Beads tasks created: {count}
+Honey proposals created: {count}
 
 Returning control.
 ```

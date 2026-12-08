@@ -1,6 +1,6 @@
 ---
 name: cleanup-health-inline
-description: Inline orchestration workflow for dead code detection and removal with Beads integration. Provides step-by-step phases for dead-code-hunter detection, priority-based cleanup with dead-code-remover, and verification cycles.
+description: Inline orchestration workflow for dead code detection and removal with Honey task tracking. Provides step-by-step phases for dead-code-hunter detection, priority-based cleanup with dead-code-remover, and verification cycles.
 version: 3.0.0
 ---
 
@@ -11,16 +11,16 @@ You ARE the orchestrator. Execute this workflow directly without spawning a sepa
 ## Workflow Overview
 
 ```
-Beads Init → Detection → Create Issues → Remove by Priority → Close Issues → Verify → Beads Complete
+Task scope → Detection → Create Issues → Remove by Priority → Record Fixes → Verify → Submit for review
 ```
 
 **Max iterations**: 3
 **Priorities**: critical → high → medium → low
-**Beads integration**: Automatic issue tracking
+**Honey task tracking**: Automatic issue tracking
 
 ---
 
-## Phase 1: Pre-flight & Beads Init
+## Phase 1: Pre-flight & Task scope
 
 1. **Setup directories**:
 
@@ -32,13 +32,7 @@ Beads Init → Detection → Create Issues → Remove by Priority → Close Issu
    - Check `package.json` exists
    - Check `type-check` and `build` scripts exist
 
-3. **Create Beads wisp**:
-
-   ```bash
-   bd mol wisp exploration --vars "question=Dead code cleanup scan"
-   ```
-
-   **IMPORTANT**: Save the wisp ID (e.g., `mc2-xxx`) for later use.
+3. Read the authorized Honey task and its scope. Follow `AGENTS.md` for task tracking.
 
 4. **Initialize TodoWrite**:
    ```json
@@ -48,7 +42,7 @@ Beads Init → Detection → Create Issues → Remove by Priority → Close Issu
        "status": "in_progress",
        "activeForm": "Detecting dead code"
      },
-     { "content": "Create Beads issues", "status": "pending", "activeForm": "Creating issues" },
+     { "content": "Create Honey proposals", "status": "pending", "activeForm": "Creating issues" },
      {
        "content": "Remove critical dead code",
        "status": "pending",
@@ -70,7 +64,6 @@ Beads Init → Detection → Create Issues → Remove by Priority → Close Issu
        "activeForm": "Removing low dead code"
      },
      { "content": "Verification scan", "status": "pending", "activeForm": "Verifying cleanup" },
-     { "content": "Complete Beads wisp", "status": "pending", "activeForm": "Completing wisp" }
    ]
    ```
 
@@ -107,33 +100,9 @@ prompt: |
 
 ---
 
-## Phase 3: Create Beads Issues
+## Phase 3: Track Findings in Honey
 
-**For each dead code item found**, create a Beads issue:
-
-```bash
-# Critical (P1)
-bd create "CLEANUP: {item_title}" -t chore -p 1 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# High (P2)
-bd create "CLEANUP: {item_title}" -t chore -p 2 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# Medium (P3)
-bd create "CLEANUP: {item_title}" -t chore -p 3 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# Low (P4)
-bd create "CLEANUP: {item_title}" -t chore -p 4 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-```
-
-**Track issue IDs** in a mapping for later closure.
-
-Update TodoWrite: mark "Create Beads issues" complete.
-
----
+Check for duplicates on the Development board following `AGENTS.md`. Use `task_create` to propose new work in triage, with the `[MC-2]` prefix, priority, affected paths, evidence, and a reference to the parent task where applicable. Fix only findings covered by the authorized task.
 
 ## Phase 4: Quality Gate (Pre-removal)
 
@@ -158,11 +127,7 @@ pnpm build
 
 2. **Update TodoWrite**: mark current priority in_progress
 
-3. **Claim issues in Beads**:
-
-   ```bash
-   bd update {issue_id} --status in_progress
-   ```
+3. Record the affected findings and fix evidence on the authorized Honey task.
 
 4. **Invoke dead-code-remover** via Task tool:
 
@@ -192,11 +157,7 @@ pnpm build
    - If FAIL → report error, suggest rollback, exit
    - If PASS → continue
 
-6. **Close removed issues in Beads**:
-
-   ```bash
-   bd close {issue_id_1} {issue_id_2} ... --reason "Removed in cleanup"
-   ```
+6. Record the affected findings and fix evidence on the authorized Honey task.
 
 7. **Update TodoWrite**: mark priority complete
 
@@ -232,31 +193,12 @@ After all priorities cleaned:
 
 ---
 
-## Phase 7: Final Summary & Beads Complete
+## Phase 7: Report Findings and Verification
 
-1. **Complete Beads wisp**:
+Submit the authorized Honey task for review after scoped verification. Comment with fixed and remaining findings, residual priorities and verification evidence. Link any follow-up proposals and the report.
 
-   ```bash
-   # If all cleaned
-   bd mol squash {wisp_id}
-
-   # If nothing found
-   bd mol burn {wisp_id}
-   ```
-
-2. **Create issues for remaining items** (if any):
-
-   ```bash
-   bd create "REMAINING: {item_title}" -t chore -p {priority} \
-     -d "Not removed in cleanup. See dead-code-report.md"
-   ```
-
-3. **Generate summary for user**:
-
-```markdown
 ## Cleanup Health Check Complete
 
-**Wisp ID**: {wisp_id}
 **Iterations**: {count}/3
 **Status**: {SUCCESS/PARTIAL}
 
@@ -273,10 +215,10 @@ After all priorities cleaned:
 - Medium: {removed}/{total}
 - Low: {removed}/{total}
 
-### Beads Issues
+### Honey Tasks
 
 - Created: {count}
-- Closed: {count}
+- Submitted for review: {count}
 - Remaining: {count}
 
 ### Validation
@@ -290,19 +232,7 @@ After all priorities cleaned:
 - Cleanup: `dead-code-cleanup-summary.md`
 ```
 
-4. **Update TodoWrite**: mark wisp complete
-
-5. **SESSION CLOSE PROTOCOL**:
-   ```bash
-   git status
-   git add .
-   bd sync
-   git commit -m "chore: cleanup - {removed} dead code items removed ({wisp_id})"
-   bd sync
-   git push
-   ```
-
----
+Update the in-session checklist and follow the repository delivery policy.
 
 ## Error Handling
 
@@ -320,24 +250,7 @@ To rollback:
 **If worker fails**:
 
 - Report error to user
-- Keep Beads wisp open for manual completion
 - Suggest manual intervention
 - Exit workflow
 
-**If Beads command fails**:
-
-- Log error but continue workflow
-- Beads tracking is enhancement, not blocker
-
----
-
-## Quick Reference
-
-| Phase              | Beads Action                     |
-| ------------------ | -------------------------------- |
-| 1. Pre-flight      | `bd mol wisp exploration`        |
-| 3. After detection | `bd create` for each item        |
-| 5. Before removal  | `bd update --status in_progress` |
-| 5. After removal   | `bd close --reason "Removed"`    |
-| 7. Complete        | `bd mol squash/burn`             |
-| 7. Remaining       | `bd create` for unremoved items  |
+If Honey is unavailable, report the access gap and keep the findings in the local report until the existing tracker can be reached.

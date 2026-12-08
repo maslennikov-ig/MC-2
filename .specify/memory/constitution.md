@@ -1,15 +1,4 @@
-<!--
-Sync Impact Report:
-- Version change: 1.1.0 → 1.2.0
-- Modified principles:
-  - IV. Atomic Evolution (updated for Beads integration)
-  - VII. Task Tracking & Artifacts → Task Tracking with Beads
-- Added principles:
-  - VIII. Test-Driven Development
-  - IX. Minimal Documentation
-- Templates requiring updates: ✅ None
-- Follow-up TODOs: Install Beads CLI (`bd`) for task tracking
--->
+<!-- Tracker policy updated following the 2026-12-03 owner decision. -->
 
 # MegaCampusAI Constitution
 
@@ -31,7 +20,7 @@ TypeScript `strict` mode is enforced. The use of `any` is prohibited; use `unkno
 
 ### IV. Atomic Evolution
 
-Work MUST be broken down into small, verifiable tasks. Commits should occur after EACH completed task using `/push patch`. Progress MUST be tracked in Beads (`bd`) with status updates: `in_progress` before starting, `closed` after completion. For big features (>1 day), use Spec-kit planning (`/speckit.specify` → `/speckit.tasks`) then import to Beads.
+Break work into small, verifiable tasks. Track scope and progress in Honey Badger Tasks as described in `AGENTS.md`. Use Spec-kit when a feature needs a durable plan.
 
 ### V. Quality Gates & Security
 
@@ -41,9 +30,9 @@ Code must pass all quality gates before commitment: Build, Lint, Test, and Type-
 
 Before implementing custom solutions for new functionality, ALWAYS research and evaluate existing libraries or open-source tools. Use `context7` to gather comprehensive documentation and usage examples. Adapt existing solutions rather than writing from scratch whenever possible to reduce maintenance burden and leverage community standards.
 
-### VII. Task Tracking with Beads
+### VII. Task Tracking in Honey Badger Tasks
 
-All work items MUST be tracked in Beads (`bd`). Update status to `in_progress` before starting, `closed` after completion with reason. Emergent tasks discovered during work MUST be created via `bd create --deps discovered-from:<current-task>`. Mandatory `bd sync` at session end. Use wisps (`bd mol wisp`) for exploratory work.
+Track MC-2 work on Development as described in `AGENTS.md`. Link follow-up proposals to the originating Honey task in their description. Submit verified work to `in_review` with evidence for the owner.
 
 ### VIII. Test-Driven Development
 
@@ -64,8 +53,8 @@ Public APIs, complex algorithms, and non-obvious decisions require inline docume
 ## Workflow & Governance
 
 **Agent Orchestration**: Follow the "Orchestrator" pattern defined in `CLAUDE.md`.
-**Task Management**: Beads (`bd`) is the primary system for all task tracking. Spec-kit (`/speckit.*`) for planning big features only.
-**Planning**: Use `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` for features >1 day, then import to Beads.
+**Task Management**: Honey Badger Tasks is the MC-2 tracker. See `AGENTS.md`.
+**Planning**: Use `/speckit.specify` → `/speckit.plan` → `/speckit.tasks` for features >1 day.
 **Testing**: Tests (Vitest/pgTAP) are mandatory for new features. TDD encouraged.
 **Review**: All changes are subject to automated CI checks and code review standards.
 
@@ -73,4 +62,4 @@ Public APIs, complex algorithms, and non-obvious decisions require inline docume
 
 This Constitution supersedes all other development practices. Amendments require explicit documentation, justification, and a version bump. Runtime guidance is provided in `CLAUDE.md` (Agent Rules) and `README.md` (Project Overview), but they must align with these core principles.
 
-**Version**: 1.2.0 | **Ratified**: 2025-11-25 | **Last Amended**: 2025-01-08
+**Version**: 1.3.0 | **Ratified**: 2025-11-25 | **Last Amended**: 2026-12-08

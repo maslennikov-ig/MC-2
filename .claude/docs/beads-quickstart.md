@@ -1,5 +1,7 @@
 # Beads — Краткий справочник mc2
 
+> Historical reference. For current task work follow [AGENTS.md](../../AGENTS.md#task-tracker). The commands below document a retired workflow.
+
 > Constitution v1.2.0: Все задачи ОБЯЗАТЕЛЬНО трекаются в Beads.
 
 ---

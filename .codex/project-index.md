@@ -1,6 +1,6 @@
 # Project Index - MegaCampusAI
 
-Stable navigation map for this repository. Keep stage history and current task status in `.codex/handoff.md`, `.codex/stages/`, and Beads, not here.
+Stable navigation map for this repository. Keep stage history in `.codex/stages/`, current handoff in `.codex/handoff.md`, and MC-2 task status in Honey.
 
 ## Runtime Shape
 
@@ -9,11 +9,11 @@ Stable navigation map for this repository. Keep stage history and current task s
 - `packages/web` is the Next.js App Router frontend.
 - `packages/course-gen-platform` owns backend/platform code, Supabase migrations, tRPC server wiring, and generation orchestration.
 - `packages/shared-types` owns cross-package runtime schemas and TypeScript contracts.
-- Repo-local orchestration state lives under `.codex/`; Beads is the source of truth for tasks.
+- Repo-local orchestration state lives under `.codex/`; Honey is the source of truth for tasks.
 
 ## Primary Entrypoints
 
-- `AGENTS.md` - portable repo contract and Beads workflow.
+- `AGENTS.md` - portable repo contract and Honey workflow.
 - `.codex/orchestrator.toml` - machine-readable orchestration contract and verification groups.
 - `.codex/handoff.md` - current-state handoff only.
 - `.codex/project-index.md` - this stable navigation map.
@@ -85,7 +85,7 @@ Stable navigation map for this repository. Keep stage history and current task s
 
 ## Integrations And Sources Of Truth
 
-- Beads (`bd`) is the task source of truth.
+- [Honey Badger Tasks](https://tasks.hoba.ceo) is the task source of truth. Use Development and identify MC-2 work by its component label or project affiliation as documented in `AGENTS.md`.
 - Graphify is the local knowledge-graph source for repo orientation; use `graphify query`, `graphify path`, or `graphify explain` with `graphify-out/graph.json`.
 - Qdrant source-local snapshot/restore lives in `packages/course-gen-platform/tools/qdrant/` and `deploy/systemd/`; restricted second-host pull, bounded retention, and exact-version off-host restore live in `deploy/qdrant-offhost-backup/`.
 - Shared contracts must be imported from `@megacampus/shared-types`.

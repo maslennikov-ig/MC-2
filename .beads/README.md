@@ -1,6 +1,6 @@
 # Beads - AI-Native Issue Tracking
 
-Welcome to Beads! This repository uses **Beads** for issue tracking - a modern, AI-native tool designed to live directly in your codebase alongside your code.
+The MC-2 archive records the retired Beads workflow. Use [the current task instructions](../AGENTS.md#task-tracker) for Honey Badger Tasks. Examples below remain as historical reference.
 
 ## What is Beads?
 

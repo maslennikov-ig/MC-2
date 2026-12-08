@@ -12,15 +12,9 @@ Automated workflow for processing error logs from `/admin/logs`.
 
 > **YOU MUST FOLLOW THESE RULES. NO EXCEPTIONS.**
 
-### 1. BEADS IS MANDATORY
+### 1. Link Findings to Honey Tasks
 
-**EVERY error MUST have a Beads task.** No direct fixes without tracking.
-
-```bash
-# ALWAYS run this FIRST for each error:
-bd create --type=bug --priority=<1-3> --title="Fix: <error_message>" --files "<relevant_files>"
-bd update <task_id> --status=in_progress
-```
+Use the MC-2 tracker workflow in `AGENTS.md`. Verify existing tasks with `task_get` before proposing a new task. Start work only under the scope authorized for the existing Honey task.
 
 ### 2. TASK COMPLEXITY ROUTING
 
@@ -74,10 +68,10 @@ bd update <task_id> --status=in_progress
 
 **Propose improvements:**
 
-- If you see code that could be better → create separate Beads task
+- If you see code that could be better → create separate Honey task
 - If fix reveals related issues → document them
 - If pattern repeats → suggest refactoring to prevent future bugs
-- Format: `bd create --type=chore --title="Improve: <description>"`
+- Use `task_create` for a `[MC-2]` follow-up in Honey triage.
 
 **Quality over speed:**
 
@@ -96,7 +90,7 @@ bd update <task_id> --status=in_progress
 | `auto_muted`  | **System-assigned.** Don't change. Skip these errors in processing.                                                      |
 | `ignored`     | **Never use.** Fix or ask user.                                                                                          |
 | `to_verify`   | Why pending + what to check. Auto-resolved after 14d if no recurrence. Example: `External API timeout. Monitor for 24h.` |
-| `in_progress` | Beads task ID. Example: `Working on mc2-5ch`                                                                             |
+| `in_progress` | Honey task ID. Example: `Working on honey-xxxx`                                                                             |
 
 **Format:** `<root_cause>. <action_taken>.` — Max 100 chars.
 
@@ -197,23 +191,9 @@ Errors from `NODE_ENV=test` (vitest) are automatically muted at insert time via 
 
 **Before fixing ANY error, search BOTH sources:**
 
-#### 7a. Search in Beads (closed bug tasks)
+#### 7a. Search prior Honey tasks
 
-```bash
-# Search by error keywords
-bd search "<keyword>" --type=bug --status=closed
-
-# Example searches:
-bd search "constraint violation"
-bd search "tRPC timeout"
-bd search "undefined property"
-```
-
-**What to look for in Beads:**
-
-- Similar error patterns in task titles
-- Root cause analysis in task descriptions
-- Fix approach and files changed
+Use `tasks_list` on Development with relevant keywords, including `status: "closed"` to check resolved work. Read matching tasks with `task_get` for root cause, fix approach and changed files.
 
 #### 7b. Search in error_logs (resolved errors)
 
@@ -236,32 +216,14 @@ LIMIT 5;
 
 #### 7c. If found similar resolved issue
 
-1. **From Beads**: Read task description for root cause and fix approach
+1. **From Honey**: Read task description for root cause and fix approach
 2. **From error_logs**: Read the `notes` field — contains root cause and fix
 3. Apply same solution pattern if applicable
-4. **Reference in your notes**: `Similar to mc2-xxx / <date>. Same fix applied.`
+4. **Reference in your notes**: `Similar to honey-xxxx / <date>. Same fix applied.`
 
-#### 7d. If NOT found — create Beads task (MANDATORY)
+#### 7d. Propose new work in Honey when needed
 
-**Every new error MUST have a Beads task before fixing:**
-
-```bash
-# 1. Create task with all required fields
-bd create --type=bug --priority=<1-3> --title="Fix: <error_message>" --files "<relevant_files>"
-
-# 2. Start working
-bd update <task_id> --status=in_progress
-
-# 3. After fix - close with detailed reason
-bd close <task_id> --reason="Root cause: <why>. Fix: <what was done>."
-```
-
-**Beads task MUST include:**
-
-- Clear title with error essence
-- Priority based on severity (CRITICAL=1, ERROR=2, WARNING=3)
-- Files that will be modified (`--files`)
-- Closing reason with root cause explanation
+Create a triage proposal with a `[MC-2]` title, severity, relevant paths, and reproduction evidence. Link the originating task when applicable. After authorized work passes verification, submit for review and comment with root cause and fix evidence.
 
 ## Usage
 
@@ -452,9 +414,7 @@ WHERE lis.status = 'in_progress'
 
 ```
 FOR each error:
-  1. CREATE BEADS TASK (MANDATORY):
-     bd create --type=bug --priority=<1-3> --title="Fix: <message>" --files "<files>"
-     bd update <id> --status=in_progress
+  1. Identify the existing Honey task or propose a triage task. Claim authorized work in Honey.
 
   2. ANALYZE error type and SELECT subagent:
      - DB constraint → database-architect
@@ -483,8 +443,7 @@ FOR each error:
      VALUES ('generation_trace', '<id>', 'resolved', 'Fixed: <desc>', NOW())
      ON CONFLICT (log_type, log_id) DO UPDATE SET status = 'resolved', notes = EXCLUDED.notes, updated_at = NOW();
 
-  7. CLOSE Beads task:
-     bd close <id> --reason="Fixed"
+  7. Submit the verified Honey task for review with root-cause and fix evidence.
 ```
 
 ### Step 3: Summary Report
@@ -505,9 +464,9 @@ FOR each error:
 | Auto-resolved (14d no recurrence) | X     |
 | Reopened (error recurred)         | Y     |
 
-### Beads Tasks Created:
+### Honey Tasks Created:
 
-- mc2-xxx: <description> → <status>
+- honey-xxxx: <description> → <status>
 
 ### Pending (need user input):
 
@@ -558,13 +517,13 @@ Task(
 
 Before marking ANY error as resolved:
 
-- [ ] Beads task exists for this error
+- [ ] Honey task exists for this error
 - [ ] Subagent was used (if not trivial fix)
 - [ ] Modified files reviewed with Read tool
 - [ ] `pnpm type-check` passes
 - [ ] `pnpm build` passes
 - [ ] No new errors introduced
-- [ ] Beads task closed with reason
+- [ ] Verified Honey task submitted for review with evidence
 
 ## Error Categories
 

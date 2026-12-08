@@ -1,20 +1,8 @@
 # Project Guidelines
 
-## Orchestration
-
-Uses **Gastown** (`gt`) + **Beads** (`bd`). Global tools at `~/gt/`.
-
-Multi-runtime: `claude` (default), `codex`, `gemini` — all subscription-based.
-
 ## Workflow
 
-```bash
-bd ready                              # Find work
-bd update <id> --status in_progress   # Claim
-# ... work ...
-bd close <id> --reason "Done"         # Close
-git commit -m "..." && git push       # Ship
-```
+Follow `AGENTS.md` for orchestration and the Honey Badger Tasks workflow. The verification and delivery contract lives in `.codex/orchestrator.toml`, and the current handoff is in `.codex/handoff.md`.
 
 ## Stack
 
@@ -31,6 +19,4 @@ Packages: `web`, `course-gen-platform`, `shared-types`.
 
 ## Session End
 
-```bash
-git status && git add <files> && git commit -m "..." && git push
-```
+Follow the authorization and Git safety rules in `AGENTS.md`.

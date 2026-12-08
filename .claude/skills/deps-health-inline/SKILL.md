@@ -1,6 +1,6 @@
 ---
 name: deps-health-inline
-description: Inline orchestration workflow for dependency audit and updates with Beads integration. Provides step-by-step phases for dependency-auditor detection, priority-based updates with dependency-updater, and verification cycles.
+description: Inline orchestration workflow for dependency audit and updates with Honey task tracking. Provides step-by-step phases for dependency-auditor detection, priority-based updates with dependency-updater, and verification cycles.
 version: 3.0.0
 ---
 
@@ -11,16 +11,16 @@ You ARE the orchestrator. Execute this workflow directly without spawning a sepa
 ## Workflow Overview
 
 ```
-Beads Init → Audit → Create Issues → Update by Priority → Close Issues → Verify → Beads Complete
+Task scope → Audit → Create Issues → Update by Priority → Record Fixes → Verify → Submit for review
 ```
 
 **Max iterations**: 3
 **Priorities**: critical → high → medium → low
-**Beads integration**: Automatic issue tracking
+**Honey task tracking**: Automatic issue tracking
 
 ---
 
-## Phase 1: Pre-flight & Beads Init
+## Phase 1: Pre-flight & Task scope
 
 1. **Setup directories**:
 
@@ -33,13 +33,7 @@ Beads Init → Audit → Create Issues → Update by Priority → Close Issues �
    - Check `type-check` and `build` scripts exist
    - Check lockfile exists (pnpm-lock.yaml, package-lock.json, yarn.lock)
 
-3. **Create Beads wisp**:
-
-   ```bash
-   bd mol wisp exploration --vars "question=Dependency audit and update"
-   ```
-
-   **IMPORTANT**: Save the wisp ID (e.g., `mc2-xxx`) for later use.
+3. Read the authorized Honey task and its scope. Follow `AGENTS.md` for task tracking.
 
 4. **Initialize TodoWrite**:
    ```json
@@ -49,7 +43,7 @@ Beads Init → Audit → Create Issues → Update by Priority → Close Issues �
        "status": "in_progress",
        "activeForm": "Auditing dependencies"
      },
-     { "content": "Create Beads issues", "status": "pending", "activeForm": "Creating issues" },
+     { "content": "Create Honey proposals", "status": "pending", "activeForm": "Creating issues" },
      {
        "content": "Fix critical dependency issues",
        "status": "pending",
@@ -71,7 +65,6 @@ Beads Init → Audit → Create Issues → Update by Priority → Close Issues �
        "activeForm": "Fixing low deps"
      },
      { "content": "Verification audit", "status": "pending", "activeForm": "Verifying updates" },
-     { "content": "Complete Beads wisp", "status": "pending", "activeForm": "Completing wisp" }
    ]
    ```
 
@@ -107,33 +100,9 @@ prompt: |
 
 ---
 
-## Phase 3: Create Beads Issues
+## Phase 3: Track Findings in Honey
 
-**For each dependency issue found**, create a Beads issue:
-
-```bash
-# Critical security vulnerabilities (P0)
-bd create "DEP-SEC: {package}@{version} - {vulnerability}" -t bug -p 0 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# High - outdated major versions with breaking changes (P1)
-bd create "DEP: {package} major update {old} → {new}" -t chore -p 1 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# Medium - minor updates, deprecated packages (P2)
-bd create "DEP: {package} update {old} → {new}" -t chore -p 2 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-
-# Low - patch updates, unused deps (P3)
-bd create "DEP: {package} - {issue}" -t chore -p 3 -d "{description}" \
-  --deps discovered-from:{wisp_id}
-```
-
-**Track issue IDs** in a mapping for later closure.
-
-Update TodoWrite: mark "Create Beads issues" complete.
-
----
+Check for duplicates on the Development board following `AGENTS.md`. Use `task_create` to propose new work in triage, with the `[MC-2]` prefix, priority, affected paths, evidence, and a reference to the parent task where applicable. Fix only findings covered by the authorized task.
 
 ## Phase 4: Quality Gate (Pre-update)
 
@@ -158,11 +127,7 @@ pnpm build
 
 2. **Update TodoWrite**: mark current priority in_progress
 
-3. **Claim issues in Beads**:
-
-   ```bash
-   bd update {issue_id} --status in_progress
-   ```
+3. Record the affected findings and fix evidence on the authorized Honey task.
 
 4. **Invoke dependency-updater** via Task tool:
 
@@ -194,11 +159,7 @@ pnpm build
    - If FAIL → report error, suggest rollback, exit
    - If PASS → continue
 
-6. **Close updated issues in Beads**:
-
-   ```bash
-   bd close {issue_id_1} {issue_id_2} ... --reason "Dependency updated"
-   ```
+6. Record the affected findings and fix evidence on the authorized Honey task.
 
 7. **Update TodoWrite**: mark priority complete
 
@@ -234,31 +195,12 @@ After all priorities updated:
 
 ---
 
-## Phase 7: Final Summary & Beads Complete
+## Phase 7: Report Findings and Verification
 
-1. **Complete Beads wisp**:
+Submit the authorized Honey task for review after scoped verification. Comment with fixed and remaining findings, residual priorities and verification evidence. Link any follow-up proposals and the report.
 
-   ```bash
-   # If all updated
-   bd mol squash {wisp_id}
-
-   # If nothing found
-   bd mol burn {wisp_id}
-   ```
-
-2. **Create issues for remaining items** (if any):
-
-   ```bash
-   bd create "DEP REMAINING: {package} - {issue}" -t chore -p {priority} \
-     -d "Not updated in audit. May require manual intervention. See dependency-scan-report.md"
-   ```
-
-3. **Generate summary for user**:
-
-```markdown
 ## Dependency Health Check Complete
 
-**Wisp ID**: {wisp_id}
 **Iterations**: {count}/3
 **Status**: {SUCCESS/PARTIAL}
 
@@ -275,10 +217,10 @@ After all priorities updated:
 - Medium: {fixed}/{total}
 - Low: {fixed}/{total}
 
-### Beads Issues
+### Honey Tasks
 
 - Created: {count}
-- Closed: {count}
+- Submitted for review: {count}
 - Remaining: {count}
 
 ### Validation
@@ -292,19 +234,7 @@ After all priorities updated:
 - Updates: `dependency-updates-implemented.md`
 ```
 
-4. **Update TodoWrite**: mark wisp complete
-
-5. **SESSION CLOSE PROTOCOL**:
-   ```bash
-   git status
-   git add .
-   bd sync
-   git commit -m "chore(deps): {fixed} dependencies updated ({wisp_id})"
-   bd sync
-   git push
-   ```
-
----
+Update the in-session checklist and follow the repository delivery policy.
 
 ## Error Handling
 
@@ -323,24 +253,7 @@ To rollback:
 **If worker fails**:
 
 - Report error to user
-- Keep Beads wisp open for manual completion
 - Suggest manual intervention
 - Exit workflow
 
-**If Beads command fails**:
-
-- Log error but continue workflow
-- Beads tracking is enhancement, not blocker
-
----
-
-## Quick Reference
-
-| Phase            | Beads Action                     |
-| ---------------- | -------------------------------- |
-| 1. Pre-flight    | `bd mol wisp exploration`        |
-| 3. After audit   | `bd create` for each issue       |
-| 5. Before update | `bd update --status in_progress` |
-| 5. After update  | `bd close --reason "Updated"`    |
-| 7. Complete      | `bd mol squash/burn`             |
-| 7. Remaining     | `bd create` for failed updates   |
+If Honey is unavailable, report the access gap and keep the findings in the local report until the existing tracker can be reached.

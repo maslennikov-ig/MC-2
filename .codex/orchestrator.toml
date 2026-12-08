@@ -1,6 +1,5 @@
 schema_version = 2
 role = "orchestrator-stage"
-beads_dir = ".beads"
 handoff_file = ".codex/handoff.md"
 stage_summary_path_template = ".codex/stages/{stage_id}/summary.md"
 artifact_template = ".codex/stage-artifact-template.md"
@@ -28,7 +27,7 @@ act_without_asking = [
   "edit_tracked_repo_files",
   "update_repo_local_orchestration_contracts",
   "run_local_verification",
-  "update_beads_when_task_truth_is_clear",
+  "update_authorized_honey_task",
 ]
 ask_before = [
   "destructive_or_irreversible_actions",
@@ -222,14 +221,13 @@ max_correction_loops = 2
 p0_p1_block_acceptance = true
 cost_anomaly_action = "replan_not_stop"
 hard_stop_on_time_or_token_budget = false
-continuation_lineage = "selected_beads_goal"
+continuation_lineage = "selected_honey_task"
 
 [session_completion]
 required_steps = [
   "Run relevant verification commands for the touched scope.",
-  "Update Beads statuses for completed and follow-up work.",
-  "git pull --rebase",
-  "git push",
+  "Submit verified work for review on the MC-2 Honey task and add a short evidence comment.",
+  "Deliver through GitHub when authorized by the delivery policy.",
   "Update .codex/handoff.md if stage truth changed.",
 ]
 
@@ -295,7 +293,7 @@ schema = "token-efficiency/v1"
 native_fork_turns_default = "none"
 non_none_fork_override_enabled = true
 non_none_fork_override_requires_rationale = true
-non_none_fork_override_context_sources = ["nearest_agents", "selected_beads_goal", "exact_existing_reference"]
+non_none_fork_override_context_sources = ["nearest_agents", "selected_honey_task", "exact_existing_reference"]
 native_prompt_fields = ["goal", "write_zone", "verification", "stop"]
 copied_history_allowed = false
 copied_rules_allowed = false

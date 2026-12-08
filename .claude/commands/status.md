@@ -1,42 +1,7 @@
 ---
-description: Show Gastown status (convoys, agents, pending tasks)
+description: Show MC-2 task status and existing Gastown activity
 ---
 
-Show a unified view of everything happening in Gastown.
+List MC-2 tasks on Honey's Development board following `AGENTS.md`. Group relevant work by status and report IDs and titles. Use `task_get` when a blocker or dependency needs detail.
 
-**What you must do:**
-
-1. Determine the rig name:
-
-   ```bash
-   RIG=$(basename "$(git rev-parse --show-toplevel)")
-   ```
-
-2. Run these commands and present a consolidated summary:
-
-   Active convoys:
-
-   ```bash
-   gt convoy list
-   ```
-
-   Town status (running agents):
-
-   ```bash
-   gt status --fast
-   ```
-
-   Pending tasks ready for work:
-
-   ```bash
-   cd ~/gt/$RIG/mayor/rig && bd ready
-   ```
-
-**Present the results as a clear summary:**
-
-- **Active Work**: List running convoys with their polecats and progress
-- **Agents**: Which polecats are active and what they're doing
-- **Ready Tasks**: Tasks available for assignment (no blockers)
-- **Issues**: Any health warnings if present
-
-Keep it concise. If everything is idle, just say "No active work. X tasks ready."
+If an existing Gastown installation is in use, also inspect `gt convoy list` and `gt status --fast` to summarize active convoys, polecats, progress and warnings. Honey task status is available independently of those diagnostics.

@@ -13,7 +13,7 @@ non_goals:
 evidence:
   - <repo-relative-verification-evidence-sidecar-or-none>
 task_id: <task-id>
-epic_id: <beads-epic-id-or-n/a>
+epic_id: <honey-parent-task-id-or-n/a>
 stage_id: <stage-id>
 session_id: <durable-goal-or-n/a>
 milestone: <cohesive-vertical-slice>
