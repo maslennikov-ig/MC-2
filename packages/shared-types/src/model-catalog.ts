@@ -340,8 +340,8 @@ export const MODEL_CATALOG: Record<string, ModelCapabilities> = {
    * oversight.
    */
   'z-ai/glm-5.3-flash': {
-    inputPricePerMillion: 0.0399,
-    outputPricePerMillion: 0.0784,
+    inputPricePerMillion: 0.042,
+    outputPricePerMillion: 0.184,
     contextLength: 1048576,
     maxOutputTokens: 131072,
     supportsTemperature: true,
@@ -385,8 +385,8 @@ export const MODEL_CATALOG: Record<string, ModelCapabilities> = {
     // published list live, and this figure is what it falls back on when it
     // cannot. Being high there costs an overstated estimate; being low refuses
     // the call.
-    inputPricePerMillion: 0.0458,
-    outputPricePerMillion: 0.27,
+    inputPricePerMillion: 0.06,
+    outputPricePerMillion: 0.18,
     contextLength: 1310720,
     maxOutputTokens: 384000,
     supportsTemperature: true,
