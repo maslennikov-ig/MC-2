@@ -340,8 +340,8 @@ export const MODEL_CATALOG: Record<string, ModelCapabilities> = {
    * oversight.
    */
   'z-ai/glm-5.3-flash': {
-    inputPricePerMillion: 0.042,
-    outputPricePerMillion: 0.184,
+    inputPricePerMillion: 0.105,
+    outputPricePerMillion: 0.34,
     contextLength: 1048576,
     maxOutputTokens: 131072,
     supportsTemperature: true,
