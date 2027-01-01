@@ -57,7 +57,7 @@ describe('model catalogue coverage', () => {
     // is built at 1.5x the catalogued rate, and 1.5 x 0.1875 = 0.28 sits under
     // the real 0.375, which is a hard refusal of every call, not a cheaper route.
     const verifiedBatchRates: Record<string, [input: number, output: number, context: number]> = {
-      'google/gemini-3.7-flash:batch': [0.375, 1.875, 1_048_576],
+      'google/gemini-3.7-flash:batch': [0.75, 3.75, 1_048_576],
       'minimax/minimax-m3:batch': [0.224, 0.88, 524_288],
       'openai/gpt-5.6-luna:batch': [0.1, 0.6, 1_050_000],
       'z-ai/glm-5.2:batch': [0.322, 0.989, 512_000],
@@ -102,7 +102,7 @@ describe('model catalogue coverage', () => {
       // exactly this rate and novita at twice it (mc2-r8shw).
       'z-ai/glm-5.3-flash': [0.075, 0.25],
       'minimax/minimax-m3': [0.3, 1.2],
-      'google/gemini-3.7-flash': [0.75, 3.75],
+      'google/gemini-3.7-flash': [1.5, 7.5],
       'openai/gpt-5-image-mini': [2.5, 2],
       'google/gemini-2.5-flash-image': [0.3, 2.5],
       // Read 2026-08-27 from `/api/v1/images/models/.../endpoints`, because
